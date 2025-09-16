@@ -160,7 +160,7 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center">
             <p className="text-slate-600">
-              Don't have an account?{" "}
+              Don&apos;t have an account?{" "}
               <button
                 onClick={() => router.push("/signup")}
                 className="text-sky-600 font-semibold hover:text-sky-700 transition-colors"

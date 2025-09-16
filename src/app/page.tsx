@@ -13,6 +13,51 @@ type Alert = { id: number; message: string };
 
 type HazardType = "flood" | "cyclone";
 
+// Generate Smart Recommendations based on location and alerts
+function generateSmartRecommendations(location: { lat: number; lng: number } | null, alerts: Alert[]) {
+  const recommendations: string[] = [];
+
+  if (!location || !Array.isArray(alerts) || alerts.length === 0) return recommendations;
+
+  // Analyze alerts for location-based recommendations
+  alerts.forEach((alert: Alert) => {
+    const alertMessage = alert.message.toLowerCase();
+
+    // Flood-related recommendations
+    if (alertMessage.includes('flood') || alertMessage.includes('water')) {
+      recommendations.push("🏠 Move to higher ground immediately");
+      recommendations.push("🚗 Avoid driving through flooded areas");
+      recommendations.push("📦 Move valuable items to upper floors");
+      recommendations.push("🏥 Locate nearest emergency shelter");
+    }
+
+    // Cyclone/storm recommendations
+    if (alertMessage.includes('cyclone') || alertMessage.includes('storm') || alertMessage.includes('wind')) {
+      recommendations.push("🪟 Secure windows and doors");
+      recommendations.push("🔌 Unplug electrical appliances");
+      recommendations.push("🏠 Stay indoors away from windows");
+      recommendations.push("📱 Keep emergency kit ready");
+    }
+
+    // General emergency recommendations
+    if (alertMessage.includes('emergency') || alertMessage.includes('disaster')) {
+      recommendations.push("📞 Keep phone charged and emergency numbers ready");
+      recommendations.push("👨‍👩‍👧‍👦 Stay with family and avoid separation");
+      recommendations.push("💧 Stock up on water and non-perishable food");
+      recommendations.push("🆘 Know your evacuation routes");
+    }
+  });
+
+  // Location-based general recommendations
+  if (location) {
+    recommendations.push("📍 Stay updated with local authorities");
+    recommendations.push("🚨 Report any hazards you observe");
+    recommendations.push("🤝 Help neighbors in need");
+  }
+
+  return [...new Set(recommendations)]; // Remove duplicates
+}
+
 export default function Home() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -77,7 +122,7 @@ export default function Home() {
 
   // Update smart recommendations when alerts or location change
   useEffect(() => {
-    const recommendations = generateSmartRecommendations();
+    const recommendations = generateSmartRecommendations(location, alerts);
     setSmartRecommendations(recommendations);
   }, [alerts, location]);
 
@@ -114,16 +159,17 @@ export default function Home() {
           setLocationStatus('failed');
           setStatus("Location detected but outside India. Please set manually.");
         }
-      } catch (error: any) {
+      } catch (error) {
         console.log('Location detection error:', error);
 
-        if (error.code === error.PERMISSION_DENIED) {
+        const geoError = error as GeolocationPositionError;
+        if (geoError.code === geoError.PERMISSION_DENIED) {
           setLocationStatus('denied');
           setStatus("Location permission denied. Please allow location access or set manually.");
-        } else if (error.code === error.POSITION_UNAVAILABLE) {
+        } else if (geoError.code === geoError.POSITION_UNAVAILABLE) {
           setLocationStatus('failed');
           setStatus("Location unavailable. Please check GPS and try again or set manually.");
-        } else if (error.code === error.TIMEOUT) {
+        } else if (geoError.code === geoError.TIMEOUT) {
           setLocationStatus('failed');
           setStatus("Location detection timed out. Please try again or set manually.");
         } else {
@@ -290,50 +336,6 @@ export default function Home() {
     }
   }
 
-  // Generate Smart Recommendations based on location and alerts
-  function generateSmartRecommendations() {
-    const recommendations: string[] = [];
-
-    if (!location || !Array.isArray(alerts) || alerts.length === 0) return recommendations;
-
-    // Analyze alerts for location-based recommendations
-    alerts.forEach((alert: Alert) => {
-      const alertMessage = alert.message.toLowerCase();
-
-      // Flood-related recommendations
-      if (alertMessage.includes('flood') || alertMessage.includes('water')) {
-        recommendations.push("🏠 Move to higher ground immediately");
-        recommendations.push("🚗 Avoid driving through flooded areas");
-        recommendations.push("📦 Move valuable items to upper floors");
-        recommendations.push("🏥 Locate nearest emergency shelter");
-      }
-
-      // Cyclone/storm recommendations
-      if (alertMessage.includes('cyclone') || alertMessage.includes('storm') || alertMessage.includes('wind')) {
-        recommendations.push("🪟 Secure windows and doors");
-        recommendations.push("🔌 Unplug electrical appliances");
-        recommendations.push("🏠 Stay indoors away from windows");
-        recommendations.push("📱 Keep emergency kit ready");
-      }
-
-      // General emergency recommendations
-      if (alertMessage.includes('emergency') || alertMessage.includes('disaster')) {
-        recommendations.push("📞 Keep phone charged and emergency numbers ready");
-        recommendations.push("👨‍👩‍👧‍👦 Stay with family and avoid separation");
-        recommendations.push("💧 Stock up on water and non-perishable food");
-        recommendations.push("🆘 Know your evacuation routes");
-      }
-    });
-
-    // Location-based general recommendations
-    if (location) {
-      recommendations.push("📍 Stay updated with local authorities");
-      recommendations.push("🚨 Report any hazards you observe");
-      recommendations.push("🤝 Help neighbors in need");
-    }
-
-    return [...new Set(recommendations)]; // Remove duplicates
-  }
 
   // Emergency Tutorials Data
   const tutorials = [
@@ -404,7 +406,9 @@ export default function Home() {
     }
 
     // Type assertion for Speech Recognition API
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
     const recognition = new SpeechRecognition();
 
     recognition.continuous = false;
@@ -415,12 +419,14 @@ export default function Home() {
       setIsRecording(true);
     };
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
       setVoiceText(transcript);
       setStatus(`Voice recorded: "${transcript}"`);
     };
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     recognition.onerror = (event: any) => {
       console.error('Speech recognition error:', event.error);
       setStatus('Voice recognition failed. Please try again.');
