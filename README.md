@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Echoplex - Citizen Disaster Reporting App
 
-## Getting Started
+A Next.js-based citizen reporting application for disaster management, allowing users to report hazards and receive location-based alerts.
 
-First, run the development server:
+## 🚀 Features
 
+- **Real-time Hazard Reporting**: Submit flood and cyclone reports with media attachments
+- **Location Services**: GPS-based location detection with manual override
+- **Push Notifications**: Browser notifications for emergency alerts
+- **Offline Mode**: Store reports offline and sync when connection is restored
+- **Multi-language Support**: Available in English, Tamil, Bengali, Hindi, Telugu, and Malayalam
+- **Interactive Maps**: Leaflet-based mapping with heatmap visualization
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 with TypeScript
+- **UI**: Tailwind CSS
+- **Maps**: Leaflet with React-Leaflet and Leaflet.Heat
+- **Internationalization**: react-i18next
+- **State Management**: React hooks
+- **Offline Support**: IndexedDB (idb-keyval)
+
+## 🏃‍♂️ Getting Started
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url> echoplex
+cd echoplex
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Install dependencies**:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Start the development server**:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application will be available at: **http://localhost:3000**
 
-## Learn More
+## 📋 Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev` - Start development server with turbopack
+- `npm run build` - Build for production with turbopack
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `POST /api/reports` - Submit hazard reports
+- `GET /api/reports` - Fetch all reports
+- `POST /api/alerts` - Get location-based alerts
+- `POST /api/auth/send-otp` - Send OTP for login
+- `POST /api/auth/verify-otp` - Verify OTP
+- `POST /api/auth/signup-send-otp` - Send OTP for signup
+- `POST /api/auth/signup-verify-otp` - Verify signup OTP
 
-## Deploy on Vercel
+## 📱 Key Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Hazard Reporting
+- Submit reports for floods, cyclones, and other disasters
+- Attach photos and videos to reports
+- GPS-based location detection
+- Manual location override option
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Alert System
+- Receive location-based emergency alerts
+- Browser push notifications
+- Multi-language alert messages
+
+### Offline Functionality
+- Store reports locally when offline
+- Automatic sync when connection is restored
+- Cached map data for offline viewing
+
+### Accessibility
+- Multi-language support for Indian languages
+- Responsive design for mobile and desktop
+- Keyboard navigation support
+
+## 🌍 Supported Languages
+
+- English (en)
+- Tamil (ta)
+- Bengali (bn)
+- Hindi (hi)
+- Telugu (te)
+- Malayalam (ml)
+
+## 📝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📄 License
+
+This project is designed for disaster management and emergency response coordination.
+
+## 🆘 Emergency Use
+
+This application is designed to help citizens report disasters and receive emergency alerts. In case of actual emergencies, please also contact local emergency services directly.
